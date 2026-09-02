@@ -1,0 +1,4 @@
+goark.dev/observe v0.0.0-20260902005121-bfd1b0de0c99 h1:5SXm3jMUJ/z9twtLnvctAOC0/sPqi1HNyjhzMxK+2NQ=
+goark.dev/observe v0.0.0-20260902005121-bfd1b0de0c99/go.mod h1:mtoNe8O+rpszCLrlcX+lWHfOG+tNff+N/B1FHBAxs+0=
+goark.dev/observe-sdk v0.0.0-20260902084518-571b38ce8cf7 h1:nTT61LmCZ5t+6gXTvl6Ah7jRS/lMrsw8W/DHe16klkk=
+goark.dev/observe-sdk v0.0.0-20260902084518-571b38ce8cf7/go.mod h1:P5/apkxnVEQjEn/UXipUuYzvsAWJDsX8FmSOxt8FZvs=
