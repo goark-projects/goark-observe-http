@@ -25,6 +25,25 @@ github.com/goark-projects/goark-observe-http
 - Emit RED metrics: request rate, error count, and latency histograms.
 - Use route templates and status classes instead of raw URLs or unbounded labels.
 
+## API
+
+```go
+instrumenter, err := observehttp.New(provider)
+ctx, operation := instrumenter.StartServer(ctx, headers, observehttp.ServerRequest{
+    Method: request.Method,
+    Route:  "/users/{id}",
+    Scheme: "https",
+    Host:   request.Host,
+})
+defer operation.End(statusCode, handlerErr)
+```
+
+Client integrations use `StartClient` and `ClientOperation.End`. `HeaderCarrier` adapts `http.Header` to context propagation. The instrumenter emits request counters, duration histograms, active server requests, server/client spans, status classes, outcomes, and W3C context propagation.
+
+## Cardinality
+
+`ServerRequest.Route` must be a registered route template, never a raw request path. Empty routes and values containing query or fragment delimiters become `unknown`. Labels exclude full URLs, request IDs, remote addresses, and complete error messages. A no-op provider preserves HTTP behavior without recording telemetry.
+
 ## Boundary
 
 `goark.dev/observe-http` observes HTTP traffic. Exporting telemetry is handled by `goark.dev/observe-exporter-otel`, `goark.dev/observe-exporter-prometheus`, or other exporter modules.
